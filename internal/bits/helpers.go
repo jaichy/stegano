@@ -4,7 +4,7 @@ package bits
 import (
 	"fmt"
 
-	errors "github.com/501urchin/stegano/v2/pkg/errors"
+	errors "github.com/jaichy/stegano/v2/pkg/errors"
 )
 
 // At gets the bit at b[idx] and returns it

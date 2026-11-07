@@ -8,8 +8,8 @@ import (
 	"slices"
 	"testing"
 
-	ierr "github.com/501urchin/stegano/v2/pkg/errors"
-	"github.com/501urchin/stegano/v2/pkg/types"
+	ierr "github.com/jaichy/stegano/v2/pkg/errors"
+	"github.com/jaichy/stegano/v2/pkg/types"
 )
 
 // TestCase for Flush
@@ -192,8 +192,6 @@ func TestWrite(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-
-
 
 	encode.Write([]byte("hello world"))
 

@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"io"
 
-	pngerrors "github.com/501urchin/stegano/v2/pkg/errors"
+	pngerrors "github.com/jaichy/stegano/v2/pkg/errors"
 )
 
 // ParseIHDRChunk takes in the data line of the IHDR chunk

@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	pngerrors "github.com/501urchin/stegano/v2/pkg/errors"
-	"github.com/501urchin/stegano/v2/pkg/types"
+	pngerrors "github.com/jaichy/stegano/v2/pkg/errors"
+	"github.com/jaichy/stegano/v2/pkg/types"
 )
 
 func TestParseIHDRChunk(t *testing.T) {

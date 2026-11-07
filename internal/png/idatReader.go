@@ -5,8 +5,8 @@ import (
 	"io"
 	"slices"
 
-	pngerrors "github.com/501urchin/stegano/v2/pkg/errors"
-	"github.com/501urchin/stegano/v2/pkg/types"
+	pngerrors "github.com/jaichy/stegano/v2/pkg/errors"
+	"github.com/jaichy/stegano/v2/pkg/types"
 )
 
 type idatReader struct {

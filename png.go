@@ -5,10 +5,10 @@ import (
 	"io"
 	"slices"
 
-	"github.com/501urchin/stegano/v2/internal/bits"
-	"github.com/501urchin/stegano/v2/internal/png"
-	"github.com/501urchin/stegano/v2/pkg/errors"
-	"github.com/501urchin/stegano/v2/pkg/types"
+	"github.com/jaichy/stegano/v2/internal/bits"
+	"github.com/jaichy/stegano/v2/internal/png"
+	"github.com/jaichy/stegano/v2/pkg/errors"
+	"github.com/jaichy/stegano/v2/pkg/types"
 )
 
 type pngEncoder struct {
