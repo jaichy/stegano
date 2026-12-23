@@ -1,1 +1,0 @@
-# Stegano v2
