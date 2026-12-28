@@ -15,6 +15,7 @@ type ObfuscationType int
 const (
 	ObfuscationNone ObfuscationType = iota
 	ObfuscationNonLinear
+	ObfuscationSpiral
 )
 
 func ObfuscationTypeNone(e *Embedder) {
@@ -23,6 +24,9 @@ func ObfuscationTypeNone(e *Embedder) {
 
 func ObfuscationTypeNonLinear(e *Embedder) {
 	e.obfType = ObfuscationNonLinear
+}
+func ObfuscationTypeSpiral(e *Embedder) {
+	e.obfType = ObfuscationSpiral
 }
 
 func BitDepth(depth int) func(e *Embedder) {
