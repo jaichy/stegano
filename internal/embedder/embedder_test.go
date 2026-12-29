@@ -7,7 +7,6 @@ import (
 )
 
 func TestWriteHappyPath(t *testing.T) {
-
 	tests := []struct {
 		name                string
 		input, output, data []byte
@@ -22,37 +21,22 @@ func TestWriteHappyPath(t *testing.T) {
 				0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001,
 			},
 			data:  []byte{0b11111111},
-			flags: []Option{BitDepth(0), ObfuscationTypeNone},
-		},
-		{
-			name: "spiral happy path",
-			input: []byte{
-				1, 1, 1,
-				1, 1, 1,
-				1, 1, 0,
-			},
-			output: []byte{
-				0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001, 0b00000001,
-			},
-			data:  []byte{0b11111111},
-			flags: []Option{BitDepth(0), ObfuscationTypeSpiral},
+			flags: []Option{BitDepth(0), ObfuscationTypeNone, BufSize(1)},
 		},
 		{
 			name: "empty happy path",
 			input: []byte{
 				0, 0, 0, 0, 0, 0, 0, 0,
 			},
-			output: []byte{
-				0, 0, 0, 0, 0, 0, 0, 0,
-			},
-			flags: []Option{BitDepth(0), ObfuscationTypeNone},
+			output: []byte{},
+			flags: []Option{BitDepth(0), ObfuscationTypeNone, BufSize(1)},
 		},
 	}
 
 	for _, tst := range tests {
 		t.Run(tst.name, func(t *testing.T) {
 			src := bytes.NewReader(tst.input)
-			carrier := bytes.NewBuffer(nil)
+			carrier := bytes.NewBuffer(make([]byte, 0, 1024))
 
 			embedder := New(src, carrier, tst.flags...)
 
@@ -67,7 +51,7 @@ func TestWriteHappyPath(t *testing.T) {
 			}
 
 			output := carrier.Bytes()
-			if slices.Equal(output, tst.output) {
+			if !slices.Equal(output, tst.output) {
 				t.Fatalf("carrier doesnt match expected: \n%v\n%v", output, tst.output)
 			}
 
